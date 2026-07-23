@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import Any
+from mangum import Mangum
 
 app = FastAPI()
 
@@ -20,7 +21,6 @@ class Pipeline(BaseModel):
 
 def is_dag(nodes: list, edges: list) -> bool:
     """Return True if the graph formed by nodes/edges is a directed acyclic graph."""
-    # Build adjacency list
     node_ids = {n["id"] for n in nodes}
     adj: dict[str, list[str]] = {nid: [] for nid in node_ids}
 
@@ -30,7 +30,6 @@ def is_dag(nodes: list, edges: list) -> bool:
         if src in adj:
             adj[src].append(tgt)
 
-    # DFS cycle detection (3-colour: 0=white, 1=grey, 2=black)
     colour: dict[str, int] = {nid: 0 for nid in node_ids}
 
     def dfs(node: str) -> bool:
@@ -63,3 +62,7 @@ def parse_pipeline(pipeline: Pipeline):
     num_edges = len(pipeline.edges)
     dag = is_dag(pipeline.nodes, pipeline.edges)
     return {"num_nodes": num_nodes, "num_edges": num_edges, "is_dag": dag}
+
+
+# Vercel serverless entry point
+handler = Mangum(app)
