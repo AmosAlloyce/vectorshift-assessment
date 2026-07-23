@@ -8,7 +8,7 @@
 [![Backend](https://img.shields.io/badge/Backend-FastAPI-009688?style=flat-square&logo=fastapi)](https://fastapi.tiangolo.com)
 [![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-000000?style=flat-square&logo=vercel)](https://vercel.com)
 
-[**→ Open Live App**](https://vectorshift-assessment-mu.vercel.app)
+[**→ Open Live App**](https://vectorshift-assessment-o7zl.vercel.app)
 
 </div>
 
