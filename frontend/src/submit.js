@@ -2,7 +2,8 @@
 import { useStore } from './store';
 import { shallow } from 'zustand/shallow';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:8000';
+// Strip any accidental trailing slash from the env var
+const BACKEND_URL = (process.env.REACT_APP_BACKEND_URL || 'http://localhost:8000').replace(/\/+$/, '');
 
 const selector = (state) => ({ nodes: state.nodes, edges: state.edges });
 
